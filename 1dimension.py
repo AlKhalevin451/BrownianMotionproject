@@ -36,10 +36,10 @@ else:
         else:
             m = 32
         dt = 3 * k * temperature / m
-        fig, ax = plt.subplots(figsize=(12, 1))
+        fig, ax = plt.subplots(figsize = (12, 1))
         ax.set_xlim(-length / 2, length / 2)
         ax.set_yticks([])
-        points_ax = [0] * (N)
+        points_ax = [0] * N
         for i in range(N):
             points_ax[i], = ax.plot([], [], 'o', c = colors[i], ms = 5)
         ds = []
