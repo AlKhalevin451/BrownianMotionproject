@@ -41,7 +41,7 @@ while reload == 0:
                     print("Что ж, видимо, вы не хотите посмотреть движение частицы.")
                 else:
                     colors = ['red', 'blue', 'green', 'yellow', 'black', 'orange', 'purple', 'brown', 'gray', 'pink']
-                    n = 10000
+                    n = 200
                     k = 1.38
                     if material == "азот":
                         m = 14
@@ -50,9 +50,12 @@ while reload == 0:
                     else:
                         m = 32
                     dt = 3 * k * temperature / m
-                    fig, ax = plt.subplots(figsize=(12, 1))
+                    fig, (ax, ax_gr) = plt.subplots(1, 2, figsize=(12, 1))
                     ax.set_xlim(-length / 2, length / 2)
                     ax.set_yticks([])
+                    ma0 = [0]  # массив значений для первой точки
+                    t0 = [0]
+                    add = 1
                     points_ax = [0] * N
                     for i in range(N):
                         points_ax[i], = ax.plot([], [], 'o', c=colors[i], ms=5)
@@ -62,6 +65,8 @@ while reload == 0:
                         ds[i][0] = points[i]
                     dr = np.zeros(N)
                     for i in range(n):
+                        t0.append(add)
+                        add += 1
                         for j in range(N):
                             dr[j] = np.random.normal(0, np.sqrt(dt))
                             ds[j][i + 1] = ds[j][i] + dr[j]
@@ -82,6 +87,7 @@ while reload == 0:
                                     else:
                                         ds[j][i + 1] = ds[j][i] - dr[j]
                                         ds[k][i + 1] = ds[k][i] - dr[k]
+                        ma0.append(abs(ds[0][i + 1] - ds[0][0]))
 
 
                     def up1D(i):
@@ -91,6 +97,8 @@ while reload == 0:
 
 
                     ani = animation.FuncAnimation(fig, up1D, frames = n + 1, interval = 30, blit = True)
+                    ax_gr.plot(t0, ma0, color = "red")
+                    fig.savefig('1D-chart for 4 point.png')
                     plt.show()
 
 
@@ -128,7 +136,7 @@ while reload == 0:
                     print("Что ж, видимо, вы не хотите посмотреть движение частицы.")
                 else:
                     colors = ['red', 'blue', 'green', 'yellow', 'black', 'orange', 'purple', 'brown', 'gray', 'pink']
-                    n = 10000
+                    n = 200
                     k = 1.38
                     if material == "азот":
                         m = 14
@@ -137,7 +145,7 @@ while reload == 0:
                     else:
                         m = 32
                     dt = 3 * k * temperature / m
-                    fig, ax = plt.subplots(figsize = (15, 15))
+                    fig, (ax, ax_gr) = plt.subplots(1, 2, figsize = (15, 15))
                     ax.set_xlim(-length / 2, length / 2)
                     ax.set_ylim(-height / 2, height / 2)
                     points_ax = [0] * N
@@ -156,6 +164,8 @@ while reload == 0:
                     t0 = [0]
                     add = 1
                     for i in range(n):
+                        t0.append(add)
+                        add += 1
                         for j in range(N):
                             dr[j] = np.random.normal(0, np.sqrt(dt))
                             phi[j] = np.random.uniform(0, 2 * np.pi)
@@ -240,6 +250,7 @@ while reload == 0:
                                             dist2 = np.sqrt(x2 ** 2 + y2 ** 2)
                                             sx[k][i + 1] = sx[k][i] + dist2 * np.cos(-phi[k] + np.pi * 2)
                                             sy[k][i + 1] = sy[k][i] + dist2 * np.sin(-phi[k] + np.pi * 2)
+                        ma0.append(np.sqrt((sx[0][i] - sx[0][0]) ** 2 + (sy[0][i] - sy[0][0]) ** 2))
 
 
                     def up2D(i):
@@ -249,4 +260,6 @@ while reload == 0:
 
 
                     ani = animation.FuncAnimation(fig, up2D, frames = n + 1, interval = 30, blit = True)
+                    ax_gr.plot(t0, ma0, color = "red")
+                    fig.savefig('2D-chart for 4 point.png')
                     plt.show()

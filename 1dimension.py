@@ -33,7 +33,7 @@ if valueerror == 0:
             print("Что ж, видимо, вы не хотите посмотреть движение частицы.")
         else:
             colors = ['red', 'blue', 'green', 'yellow', 'black', 'orange', 'purple', 'brown', 'gray', 'pink']
-            n = 10000
+            n = 200
             k = 1.38
             if material == "азот":
                 m = 14
@@ -82,4 +82,6 @@ if valueerror == 0:
 
 
             ani = animation.FuncAnimation(fig, up, frames = n + 1, interval = 30, blit = True)
+            writer = animation.PillowWriter(fps=15)
+            ani.save('1D-animation for 1 points.gif', writer = writer)
             plt.show()

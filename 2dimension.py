@@ -34,7 +34,7 @@ if valueerror == 0:
             print("Что ж, видимо, вы не хотите посмотреть движение частицы.")
         else:
             colors = ['red', 'blue', 'green', 'yellow', 'black', 'orange', 'purple', 'brown', 'gray', 'pink']
-            n = 10000
+            n = 200
             k = 1.38
             if material == "азот":
                 m = 14
@@ -58,9 +58,6 @@ if valueerror == 0:
                 sy[i][0] = points[i][1]
             dr = np.zeros(N)
             phi = np.zeros(N)
-            ma0 = [0] # массив значений для первой точки
-            t0 = [0]
-            add = 1
             for i in range(n):
                 for j in range(N):
                     dr[j] = np.random.normal(0, np.sqrt(dt))
@@ -86,10 +83,6 @@ if valueerror == 0:
                         dist = np.sqrt(x ** 2 + y ** 2)
                         sx[j][i + 1] = sx[j][i] + dist * np.cos(-phi[j] + np.pi * 2)
                         sy[j][i + 1] = sy[j][i] + dist * np.sin(-phi[j] + np.pi * 2)
-                    if j == 0:
-                        ma0.append(ma0[len(ma0) - 1] + int(np.sqrt((sx[j][i + 1] - sx[j][i]) ** 2 + (sy[j][i + 1] - sy[j][i]) ** 2)))
-                        t0.append(add)
-                        add += 1
                 for j in range(N):
                     for k in range(j + 1, N):
                         fl1 = 0
@@ -155,4 +148,6 @@ if valueerror == 0:
 
 
             ani = animation.FuncAnimation(fig, up, frames = n + 1, interval = 30, blit = True)
+            writer = animation.PillowWriter(fps = 15)
+            ani.save('2D-animation for 4 points.gif', writer = writer)
             plt.show()
