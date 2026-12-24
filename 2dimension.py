@@ -101,7 +101,7 @@ if valueerror == 0:
                                     delta = np.sqrt(2) * distance * np.sqrt(1 - np.cos(abs(np.pi - phi[k] - phi[j])))
                                 sx[j][i + 1] = sx[j][i] + delta * np.cos(abs(phi[j] - phi[k]))
                                 sy[j][i + 1] = sy[j][i] + delta * np.sin(abs(phi[j] - phi[k]))
-                                sx[k][i + 1] = sx[j][i] + delta * np.cos(abs(phi[j] - phi[k]))
+                                sx[k][i + 1] = sx[k][i] + delta * np.cos(abs(phi[j] - phi[k]))
                                 sy[k][i + 1] = sy[k][i] + delta * np.sin(abs(phi[j] - phi[k]))
                                 if sx[j][i + 1] < -length / 2 + 5 or sx[j][i + 1] > length / 2 - 5:
                                     fl1 += 1

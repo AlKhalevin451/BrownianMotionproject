@@ -50,7 +50,7 @@ while reload == 0:
                     else:
                         m = 32
                     dt = 3 * k * temperature / m
-                    fig, (ax, ax_gr) = plt.subplots(1, 2, figsize=(12, 1))
+                    fig, (ax, ax_gr) = plt.subplots(1, 2, figsize=(8, 4))
                     ax.set_xlim(-length / 2, length / 2)
                     ax.set_yticks([])
                     ma0 = [0]  # массив значений для первой точки
@@ -96,9 +96,34 @@ while reload == 0:
                         return points_ax
 
 
-                    ani = animation.FuncAnimation(fig, up1D, frames = n + 1, interval = 30, blit = True)
-                    ax_gr.plot(t0, ma0, color = "red")
-                    fig.savefig('1D-chart for 4 point.png')
+                    def median_filter(signal, window_size):
+                        padding = (window_size - 1) // 2
+                        filtered_signal = np.zeros(len(signal))
+                        for i in range(len(signal)):
+                            window = signal[max(0, i - padding): min(len(signal), i + padding + 1)]
+                            window = sorted(window)
+                            median = window[len(window) // 2]
+                            filtered_signal[i] = median
+                        return filtered_signal
+
+
+                    def arithmetic_mean(data, window_size):
+                        smoothed_data = np.zeros(len(data))
+                        for i in range(len(data)):
+                            window_start = max(0, i - window_size // 2)
+                            window_end = min(len(data), i + window_size // 2 + 1)
+                            window_data = data[window_start:window_end]
+                            smoothed_data[i] = np.mean(window_data)
+                        return smoothed_data
+
+
+                    ma0_fil = median_filter(ma0, 5)
+                    ma0_fil1 = arithmetic_mean(ma0_fil, 5)
+                    ani = animation.FuncAnimation(fig, up1D, frames=n + 1, interval=30, blit=True)
+                    ax_gr.plot(t0, ma0_fil1, color="red")
+                    ax_gr.set_xlabel("Количество итераций")
+                    ax_gr.set_ylabel("Пермещение относительно начальной точки, м")
+                    fig.savefig('1D-chart for 4 points.png')
                     plt.show()
 
 
@@ -145,7 +170,7 @@ while reload == 0:
                     else:
                         m = 32
                     dt = 3 * k * temperature / m
-                    fig, (ax, ax_gr) = plt.subplots(1, 2, figsize = (15, 15))
+                    fig, (ax, ax_gr) = plt.subplots(1, 2, figsize = (8, 4))
                     ax.set_xlim(-length / 2, length / 2)
                     ax.set_ylim(-height / 2, height / 2)
                     points_ax = [0] * N
@@ -212,7 +237,7 @@ while reload == 0:
                                             delta = np.sqrt(2) * distance * np.sqrt(1 - np.cos(abs(np.pi - phi[k] - phi[j])))
                                         sx[j][i + 1] = sx[j][i] + delta * np.cos(abs(phi[j] - phi[k]))
                                         sy[j][i + 1] = sy[j][i] + delta * np.sin(abs(phi[j] - phi[k]))
-                                        sx[k][i + 1] = sx[j][i] + delta * np.cos(abs(phi[j] - phi[k]))
+                                        sx[k][i + 1] = sx[k][i] + delta * np.cos(abs(phi[j] - phi[k]))
                                         sy[k][i + 1] = sy[k][i] + delta * np.sin(abs(phi[j] - phi[k]))
                                         if sx[j][i + 1] < -length / 2 + 5 or sx[j][i + 1] > length / 2 - 5:
                                             fl1 += 1
@@ -259,7 +284,32 @@ while reload == 0:
                         return points_ax
 
 
+                    def median_filter(signal, window_size):
+                        padding = (window_size - 1) // 2
+                        filtered_signal = np.zeros(len(signal))
+                        for i in range(len(signal)):
+                            window = signal[max(0, i - padding): min(len(signal), i + padding + 1)]
+                            window = sorted(window)
+                            median = window[len(window) // 2]
+                            filtered_signal[i] = median
+                        return filtered_signal
+
+
+                    def arithmetic_mean(data, window_size):
+                        smoothed_data = np.zeros(len(data))
+                        for i in range(len(data)):
+                            window_start = max(0, i - window_size // 2)
+                            window_end = min(len(data), i + window_size // 2 + 1)
+                            window_data = data[window_start:window_end]
+                            smoothed_data[i] = np.mean(window_data)
+                        return smoothed_data
+
+
+                    ma0_fil = median_filter(ma0, 5)
+                    ma0_fil1 = arithmetic_mean(ma0_fil, 5)
                     ani = animation.FuncAnimation(fig, up2D, frames = n + 1, interval = 30, blit = True)
-                    ax_gr.plot(t0, ma0, color = "red")
-                    fig.savefig('2D-chart for 4 point.png')
+                    ax_gr.plot(t0, ma0_fil1, color = "red")
+                    ax_gr.set_xlabel("Количество итераций")
+                    ax_gr.set_ylabel("Пермещение относительно начальной точки, м")
+                    fig.savefig('2D-chart for 4 points.png')
                     plt.show()
