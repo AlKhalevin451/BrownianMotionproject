@@ -33,6 +33,10 @@ for i in range(n):
     for j in range(N):
         dr[j] = np.random.normal(0, np.sqrt(dt))
         phi[j] = np.random.uniform(0, 2 * np.pi)
+        if dr[j] < 0:
+            phi[j] += np.pi
+        if phi[j] > 2 * np.pi:
+            phi[j] -= 2 * np.pi
         sx[j][i + 1] = sx[j][i] + dr[j] * np.cos(phi[j])
         sy[j][i + 1] = sy[j][i] + dr[j] * np.sin(phi[j])
         fl = 0
